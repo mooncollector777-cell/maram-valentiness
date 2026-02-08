@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لـِ Maram 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Amiri", serif;
+    background: linear-gradient(#fde2e4, #e0f0ff);
+    color: #3a3a3a;
+    overflow: hidden;
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 25px;
+    box-sizing: border-box;
+    text-align: center;
+    animation: fade 0.8s ease;
+  }
+
+  .page.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1.15em;
+    line-height: 2;
+    max-width: 700px;
+  }
+
+  .btn {
+    margin-top: 30px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    background: #ff9aa2;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+    background: #ff7a85;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .name {
+    margin-top: 25px;
+    font-size: 0.9em;
+    opacity: 0.6;
+  }
+
+  /* Rose */
+  .rose {
+    width: 120px;
+    margin-bottom: 25px;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 0.7; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <svg class="rose" viewBox="0 0 100 200">
+    <circle cx="50" cy="40" r="22" fill="#ff6f91"/>
+    <circle cx="38" cy="38" r="18" fill="#ff8fab"/>
+    <circle cx="62" cy="38" r="18" fill="#ff8fab"/>
+    <rect x="48" y="60" width="4" height="90" fill="#3cb371"/>
+    <path d="M50 100 C30 90, 30 120, 50 130" fill="#3cb371"/>
+    <path d="M50 110 C70 100, 70 130, 50 140" fill="#3cb371"/>
+  </svg>
+
+  <p>هل تحبينني؟</p>
+  <div class="btn-group">
+    <button class="btn" onclick="nextPage()">نعم</button>
+    <button class="btn" onclick="nextPage()">نعم طبعًا</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <p>
+    اقتربنا بسرعة…<br>
+    ربما أسرع مما يليق بالحذر،<br>
+    لكن قلبي لم يعرف طمأنينة<br>
+    إلا حين وجدكِ.
+  </p>
+  <button class="btn" onclick="nextPage()">التالي</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <p>
+    لم يكن الزمن من جعلكِ مميّزة،<br>
+    هو فقط أزاح الستار<br>
+    وكشف لي حقيقتكِ.
+  </p>
+  <button class="btn" onclick="nextPage()">التالي</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <p>
+    لا يهمّني أن الشعور وُلد على عجل،<br>
+    فأنا لا أُجيد اللعب بقلوب النساء،<br>
+    ولا أعرف إلا طريقًا واحدًا—
+  </p>
+  <button class="btn" onclick="nextPage()">التالي</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <p>
+    أن أكون وفيًّا لقلبي.<br><br>
+    وقلبي…<br>
+    مال إليكِ.
+  </p>
+  <button class="btn" onclick="nextPage()">التالي</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <p>
+    إلى روحكِ،<br>
+    إلى صوتكِ حين يهمس،<br>
+    إلى ضحكتكِ حين تُضيء،<br>
+    إلى عقلكِ<br>
+    الذي جعلني أراكِ أكثر من مجرد إحساس.
+  </p>
+  <button class="btn" onclick="nextPage()">التالي</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page">
+  <h1>🤍</h1>
+  <p>هل تكونين فالنتايني؟</p>
+
+  <div class="btn-group">
+    <button class="btn">نعم 🤍</button>
+    <button class="btn">ابتسامة فقط 😊</button>
+  </div>
+
+  <p style="margin-top:40px; font-size:1.6em; font-weight:600;">
+    أحبكِ
+  </p>
+
+  <div class="name">— Maram</div>
+</div>
+
+<script>
+  let current = 0;
+  const pages = document.querySelectorAll('.page');
+
+  function nextPage() {
+    pages[current].classList.remove('active');
+    current++;
+    if (current < pages.length) {
+      pages[current].classList.add('active');
+    }
+  }
+
+  // Floating hearts generator
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '🤍';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+  }, 600);
+</script>
+
+</body>
+</html>
